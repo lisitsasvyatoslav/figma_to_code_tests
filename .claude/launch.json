@@ -2,12 +2,11 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "login-prototype",
+      "name": "signin-prototype",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
-      "cwd": "login-prototype",
-      "port": 5173,
-      "autoPort": false
+      "cwd": "signin-prototype",
+      "port": 5173
     }
   ]
 }
