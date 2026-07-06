@@ -1,55 +1,34 @@
 body {
   margin: 0;
+  background: #fff;
 }
 
 .radix-themes {
-  --default-font-family: "Inter", -apple-system, "Segoe UI", sans-serif;
-  /* Акцентная шкала приближена к синему из макета (#3898ff / #1e82f3) */
-  --blue-9: #3898ff;
-  --blue-10: #2b8df4;
-  --blue-11: #1e82f3;
-  --blue-a11: #1e82f3;
+  --default-font-family: "Inter", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
 }
 
-/* Оверлей модалки из макета: чёрный 32% */
-.rt-BaseDialogOverlay,
-.rt-DialogOverlay {
-  background-color: rgba(0, 0, 0, 0.32);
+.page {
+  min-height: 100vh;
 }
 
-/* Кнопки макета: высота 48, радиус 8, текст 16 */
-.signin-btn {
-  height: 48px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  width: 100%;
+/* Иллюстрация замка: в макете 140x140, у Avatar нет такого шага размера */
+.lock-icon {
+  width: 140px;
+  height: 140px;
+  background: transparent;
 }
 
-/* Поля макета: высота 56, радиус 8 */
-.signin-field {
-  height: 56px;
-  border-radius: 8px;
-  font-size: 16px;
+.lock-icon img {
+  object-fit: contain;
 }
 
-.signin-field input {
-  font-size: 16px;
-  color: var(--gray-12);
+/* Паддинги модалки из макета: 40 сверху/снизу (space-7), 48 по бокам (space-8) */
+.signin-dialog {
+  padding: var(--space-7) var(--space-8);
 }
 
-.signin-field input::placeholder {
-  color: #8596af;
-}
-
-/* Модальное окно из макета: 456px, радиус 16, паддинги 40/48 */
-.signin-modal {
-  border-radius: 16px;
-  padding: 40px 48px;
-}
-
-.legal-text,
-.legal-text a {
-  font-size: 10px;
-  line-height: 14px;
+/* Визуальная отметка включённого показа пароля */
+.eye-active {
+  opacity: 0.45;
 }

@@ -2,10 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "signin-flow-prototype",
+      "name": "signin-flow",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "cwd": "signin-flow-prototype",
+      "runtimeArgs": ["run", "dev", "--prefix", "signin-flow-prototype"],
       "port": 5173
     }
   ]
