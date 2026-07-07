@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.auth-gate {
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+}
+
+.auth-gate__legal a {
+  white-space: normal;
+}
