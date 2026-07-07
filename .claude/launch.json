@@ -2,10 +2,11 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "signin-flow",
+      "name": "signin-exp2",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "signin-flow-prototype"],
-      "port": 5173
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "signin-exp2-prototype",
+      "port": 5174
     }
   ]
 }

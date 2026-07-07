@@ -16,11 +16,17 @@ import passIcon from "./assets/pass-x80.svg";
 import dismissIcon from "./assets/dismiss.svg";
 import eyeSlashIcon from "./assets/eye-slash.svg";
 
-export function SignInFlow() {
+export function SigninExp2() {
   const [open, setOpen] = useState(false);
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
+  // Пароль всегда скрыт при повторном открытии модалки
+  function handleOpenChange(next: boolean) {
+    setOpen(next);
+    if (!next) setShowPassword(false);
+  }
 
   return (
     <Flex className="page" direction="column" align="center" justify="center">
@@ -44,10 +50,10 @@ export function SignInFlow() {
         </Flex>
 
         <Flex direction="column" gap="3" width="100%">
-          <Dialog.Root open={open} onOpenChange={setOpen}>
+          <Dialog.Root open={open} onOpenChange={handleOpenChange}>
             <Dialog.Trigger>
               <Button size="4" variant="solid">
-                Вход в систему
+                {open ? "Войти" : "Вход в систему"}
               </Button>
             </Dialog.Trigger>
 
@@ -73,6 +79,7 @@ export function SignInFlow() {
 
                   <Flex direction="column" gap="4">
                     <TextField.Root
+                      className="big-field"
                       size="3"
                       type="tel"
                       placeholder="Введите ваш телефон"
@@ -81,6 +88,7 @@ export function SignInFlow() {
                       onChange={(e) => setPhone(e.target.value)}
                     />
                     <TextField.Root
+                      className="big-field"
                       size="3"
                       type={showPassword ? "text" : "password"}
                       placeholder="Введите пароль"
@@ -113,28 +121,55 @@ export function SignInFlow() {
                 <Flex direction="column" gap="4">
                   <Text size="1" color="gray">
                     Нажимая «Войти», вы принимаете условия{" "}
-                    <Link href="#" color="gray" underline="always" size="1">
+                    <Link
+                      href="https://www.finam.ru/"
+                      target="_blank"
+                      color="blue"
+                      underline="always"
+                      size="1"
+                    >
                       соглашения
                     </Link>{" "}
                     и{" "}
-                    <Link href="#" color="gray" underline="always" size="1">
+                    <Link
+                      href="https://www.finam.ru/"
+                      target="_blank"
+                      color="blue"
+                      underline="always"
+                      size="1"
+                    >
                       политики конфиденциальности
                     </Link>{" "}
                     и подтверждаете, что проинформированы об{" "}
-                    <Link href="#" color="gray" underline="always" size="1">
+                    <Link
+                      href="https://www.finam.ru/"
+                      target="_blank"
+                      color="blue"
+                      underline="always"
+                      size="1"
+                    >
                       условиях договора инвестконсультирования
                     </Link>{" "}
                     и{" "}
-                    <Link href="#" color="gray" underline="always" size="1">
+                    <Link
+                      href="https://www.finam.ru/"
+                      target="_blank"
+                      color="blue"
+                      underline="always"
+                      size="1"
+                    >
                       регламента брокерского обслуживания
                     </Link>
                   </Text>
 
                   <Flex direction="column" gap="3">
+                    {/* Одна visually primary — «Войти» (правило дизайн-системы). */}
                     <Button size="4" variant="solid">
                       Войти
                     </Button>
-                    <Button size="4" variant="soft">
+                    {/* В макете здесь вторая solid-синяя кнопка (bad pattern);
+                        по правилам модалки снижена до вторичной soft. */}
+                    <Button size="4" variant="soft" color="gray">
                       Зарегистрироваться
                     </Button>
                   </Flex>

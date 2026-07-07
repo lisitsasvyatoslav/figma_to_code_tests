@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  background: #fff;
+}
+
+.radix-themes {
+  --default-font-family: "Inter", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  /* Синий из макета: solid #3898ff, hover/text #1e82f3.
+     Ghost-кнопка и ссылки читают alpha-токены, поэтому их тоже переопределяем. */
+  --blue-9: #3898ff;
+  --blue-10: #1e82f3;
+  --blue-11: #1e82f3;
+  --blue-a9: #3898ff;
+  --blue-a10: #1e82f3;
+  --blue-a11: #1e82f3;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/* Иллюстрация pass.x80: в макете 140x140, у Avatar нет такого шага размера */
+.lock-icon {
+  width: 140px;
+  height: 140px;
+  background: transparent;
+}
+
+.lock-icon img {
+  object-fit: contain;
+}
+
+/* Паддинги модалки из макета: 40 сверху/снизу (space-7), 48 по бокам (space-8) */
+.signin-dialog {
+  padding: var(--space-7) var(--space-8);
+  border-radius: 24px;
+}
+
+/* Поля в макете 56px высотой, без левых иконок. У Radix size=3 это ~40px,
+   поэтому высоту и типографику поля задаём явно. */
+.big-field {
+  height: 56px;
+  border-radius: 12px;
+}
+
+.big-field input {
+  font-size: 16px;
+}
+
+/* Визуальная отметка включённого показа пароля */
+.eye-active {
+  opacity: 0.45;
+}

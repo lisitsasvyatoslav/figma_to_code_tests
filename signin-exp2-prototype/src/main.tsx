@@ -6,12 +6,12 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/700.css";
 import "./theme.css";
-import { SignInFlow } from "./App";
+import { SigninExp2 } from "./App";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Theme accentColor="blue" grayColor="slate">
-      <SignInFlow />
+      <SigninExp2 />
     </Theme>
   </React.StrictMode>
 );
