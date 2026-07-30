@@ -39,3 +39,14 @@ Thumbs.db
 *.tmp
 *.temp
 .cache/
+.vite/
+
+# Agent scratch and prototype ledger (not product output)
+work/
+scratch_figma/
+
+# Local Claude Code config
+.claude/
+
+# Windows folder metadata
+Desktop.ini
